@@ -73,4 +73,12 @@ form.addEventListener('submit', (e) => {
   e.preventDefault();
   runSearch(searchInput.value.trim(), parseInt(countInput.value, 10));
 });
+
+// ---------- SHOW ALL ----------
+function showAll() {
+  appendMeals(allMeals.slice(shownCount));   // render the rest of the API results
+  shownCount = allMeals.length;
+  showAllBtn.hidden = true;
+}
+showAllBtn.addEventListener('click', showAll);
 //@js
