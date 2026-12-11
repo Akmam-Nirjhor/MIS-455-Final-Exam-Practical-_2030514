@@ -29,7 +29,7 @@
   <!--@head-->
   <link href="style.css" rel="stylesheet">
 </head>
-<body class="bg-slate-50 text-slate-800">
+<body id="top" class="flex min-h-screen flex-col bg-slate-50 text-slate-800">
   <!--@blobs-->
 
   <!-- Header -->
@@ -48,7 +48,7 @@
   </header>
 
   <!-- Main -->
-  <main>
+  <main class="flex-1">
     <!-- Search form -->
     <section id="search-section" class="scroll-mt-20">
       <div class="mx-auto max-w-4xl px-4 pb-10 pt-16 text-center">
@@ -89,8 +89,11 @@
   </main>
 
   <!-- Footer -->
-  <footer id="site-footer">
-    <p>MIS 455 Final Exam (Practical) &mdash; Data from TheMealDB</p>
+  <footer id="site-footer" class="border-t border-orange-100 bg-white/80 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-slate-500 sm:flex-row">
+      <p class="flex items-center gap-2"><span class="text-lg">🍳</span> &copy; 2026 Meal Finder &middot; MIS 455 Final Exam (Practical) &middot; 2030514</p>
+      <p>Recipe data from <a href="https://www.themealdb.com" target="_blank" rel="noopener" class="font-semibold text-brand-600 hover:underline">TheMealDB</a></p>
+    </div>
   </footer>
 
   <!--@modal-->
