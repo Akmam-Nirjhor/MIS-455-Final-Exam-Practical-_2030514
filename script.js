@@ -23,4 +23,34 @@ async function fetchMeals(term) {
   const data = await res.json();
   return data.meals || [];   // the API returns null when nothing matches
 }
+
+// ---------- Rendering ----------
+function escapeHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+}
+
+function createMealCard(meal) {
+  const card = document.createElement('article');
+  card.className = 'meal-card anim-up group flex flex-col overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-slate-100 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl';
+  card.innerHTML = `
+    <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
+      <img src="${escapeHtml(meal.strMealThumb)}" alt="${escapeHtml(meal.strMeal)}" title="${escapeHtml(meal.strMeal)}"
+           class="h-full w-full object-cover transition duration-500 group-hover:scale-110">
+      <span class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-700 shadow">Meal ID: ${escapeHtml(meal.idMeal)}</span>
+    </div>
+    <div class="flex flex-1 flex-col p-5">
+      <h3 class="font-display text-lg font-bold leading-snug">${escapeHtml(meal.strMeal)}</h3>
+      <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-brand-600">${escapeHtml(meal.strCategory)} &middot; ${escapeHtml(meal.strArea)}</p>
+      <p class="instructions mt-3 text-sm leading-relaxed text-slate-600">${escapeHtml(meal.strInstructions)}</p>
+    </div>`;
+  return card;
+}
+
+function appendMeals(list) {
+  const frag = document.createDocumentFragment();
+  list.forEach((meal) => frag.appendChild(createMealCard(meal)));
+  resultsEl.appendChild(frag);
+}
 //@js
