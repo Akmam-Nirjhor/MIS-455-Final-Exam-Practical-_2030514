@@ -167,3 +167,17 @@ body.has-cursor.cursor-hidden #cursor-dot, body.has-cursor.cursor-hidden #cursor
 #form-error:not(:empty) { animation: fadeUp .4s ease both; }
 #search-form { transition: box-shadow .3s ease; }
 #search-form:focus-within { box-shadow: 0 25px 50px -12px rgba(249, 115, 22, .35); }
+
+/* ===== Meal card: 3D tilt + light glare ===== */
+.meal-card { position: relative; }
+.meal-card.tilt-ready {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px)) !important;
+  transition: transform .15s ease-out, box-shadow .3s ease !important;
+  will-change: transform;
+}
+.meal-card::before {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .45), transparent 55%);
+  opacity: 0; transition: opacity .3s;
+}
+.meal-card:hover::before { opacity: 1; }

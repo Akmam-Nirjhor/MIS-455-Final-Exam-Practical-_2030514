@@ -48,6 +48,11 @@ function createMealCard(meal) {
       <p class="instructions mt-3 text-sm leading-relaxed text-slate-600">${escapeHtml(meal.strInstructions)}</p>
       <button type="button" data-recipe="${escapeHtml(meal.idMeal)}" class="mt-5 self-start text-sm font-semibold text-brand-600 transition hover:translate-x-1 hover:text-brand-700">View full recipe &rarr;</button>
     </div>`;
+  // once the entrance animation is over, enable the 3D tilt effect
+  card.addEventListener('animationend', () => {
+    card.classList.remove('anim-up');
+    card.classList.add('tilt-ready');
+  }, { once: true });
   return card;
 }
 
@@ -374,3 +379,22 @@ function animateCounts(root) {
     })(start);
   });
 }
+
+// ---------- 3D tilt on meal cards ----------
+resultsEl.addEventListener('mousemove', (e) => {
+  const card = e.target.closest('.tilt-ready');
+  if (!card) return;
+  const b = card.getBoundingClientRect();
+  const x = (e.clientX - b.left) / b.width - 0.5;
+  const y = (e.clientY - b.top) / b.height - 0.5;
+  card.style.setProperty('--ry', `${x * 10}deg`);
+  card.style.setProperty('--rx', `${-y * 10}deg`);
+  card.style.setProperty('--ty', '-6px');
+  card.style.setProperty('--gx', `${(x + 0.5) * 100}%`);
+  card.style.setProperty('--gy', `${(y + 0.5) * 100}%`);
+});
+resultsEl.addEventListener('mouseout', (e) => {
+  const card = e.target.closest('.tilt-ready');
+  if (!card || card.contains(e.relatedTarget)) return;
+  ['--rx', '--ry', '--ty'].forEach((v) => card.style.removeProperty(v));
+});
