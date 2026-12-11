@@ -53,4 +53,24 @@ function appendMeals(list) {
   list.forEach((meal) => frag.appendChild(createMealCard(meal)));
   resultsEl.appendChild(frag);
 }
+
+// ---------- Search ----------
+async function runSearch(term, limit) {
+  lastTerm = term;
+  resultsEl.innerHTML = '';          // erase previous results
+  showAllBtn.hidden = true;
+  try {
+    allMeals = await fetchMeals(term);
+    shownCount = Math.min(limit, allMeals.length);
+    appendMeals(allMeals.slice(0, shownCount));   // only as many as the user asked for
+    showAllBtn.hidden = shownCount >= allMeals.length;
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  runSearch(searchInput.value.trim(), parseInt(countInput.value, 10));
+});
 //@js
