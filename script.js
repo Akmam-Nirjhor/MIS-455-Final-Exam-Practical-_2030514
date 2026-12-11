@@ -45,6 +45,7 @@ function createMealCard(meal) {
       <h3 class="font-display text-lg font-bold leading-snug">${escapeHtml(meal.strMeal)}</h3>
       <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-brand-600">${escapeHtml(meal.strCategory)} &middot; ${escapeHtml(meal.strArea)}</p>
       <p class="instructions mt-3 text-sm leading-relaxed text-slate-600">${escapeHtml(meal.strInstructions)}</p>
+      <button type="button" data-recipe="${escapeHtml(meal.idMeal)}" class="mt-5 self-start text-sm font-semibold text-brand-600 transition hover:translate-x-1 hover:text-brand-700">View full recipe &rarr;</button>
     </div>`;
   return card;
 }
@@ -151,4 +152,53 @@ function updateSummary() {
 function hideSummary() {
   summaryEl.hidden = true;
 }
+
+// ---------- Recipe modal ----------
+const modal = $('modal');
+const modalBody = $('modal-body');
+
+function getIngredients(meal) {
+  const list = [];
+  for (let i = 1; i <= 20; i++) {
+    const name = (meal['strIngredient' + i] || '').trim();
+    if (!name) continue;
+    list.push(`${(meal['strMeasure' + i] || '').trim()} ${name}`.trim());
+  }
+  return list;
+}
+
+function openModal(meal) {
+  const ingredients = getIngredients(meal).map((item) => `
+    <li class="flex items-start gap-2"><span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-500"></span>${escapeHtml(item)}</li>`).join('');
+  const video = meal.strYoutube
+    ? `<a href="${escapeHtml(meal.strYoutube)}" target="_blank" rel="noopener" class="btn-primary inline-block rounded-full px-6 py-2.5 text-sm font-semibold text-white">&#9654; Watch on YouTube</a>`
+    : '';
+  modalBody.innerHTML = `
+    <img src="${escapeHtml(meal.strMealThumb)}" alt="${escapeHtml(meal.strMeal)}" class="h-64 w-full object-cover sm:h-80">
+    <div class="p-6 sm:p-8">
+      <p class="text-xs font-bold uppercase tracking-wide text-brand-600">Meal ID ${escapeHtml(meal.idMeal)} &middot; ${escapeHtml(meal.strCategory)} &middot; ${escapeHtml(meal.strArea)}</p>
+      <h2 id="modal-title" class="mt-1 font-display text-2xl font-extrabold sm:text-3xl">${escapeHtml(meal.strMeal)}</h2>
+      <h3 class="mt-6 font-display font-bold">Ingredients</h3>
+      <ul class="mt-3 grid gap-2 text-sm text-slate-700 sm:grid-cols-2">${ingredients}</ul>
+      <h3 class="mt-6 font-display font-bold">Cooking instructions</h3>
+      <p class="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-600">${escapeHtml(meal.strInstructions)}</p>
+      <div class="mt-6">${video}</div>
+    </div>`;
+  modal.classList.replace('hidden', 'flex');
+  document.body.classList.add('overflow-hidden');
+  $('modal-close').focus();
+}
+
+function closeModal() {
+  modal.classList.replace('flex', 'hidden');
+  document.body.classList.remove('overflow-hidden');
+}
+
+resultsEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-recipe]');
+  if (!btn) return;
+  const meal = allMeals.find((m) => m.idMeal === btn.dataset.recipe);
+  if (meal) openModal(meal);
+});
+$('modal-close').addEventListener('click', closeModal);
 //@js

@@ -103,6 +103,15 @@
     </div>
   </footer>
 
+  <!-- Recipe modal -->
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-backdrop" class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+    <div class="modal-panel relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white shadow-2xl">
+      <button id="modal-close" type="button" aria-label="Close recipe"
+              class="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full bg-white/90 shadow transition hover:bg-brand-500 hover:text-white">&#10005;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
   <!--@modal-->
   <script src="script.js"></script>
 </body>
