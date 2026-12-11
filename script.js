@@ -182,8 +182,8 @@ function getIngredients(meal) {
 }
 
 function openModal(meal) {
-  const ingredients = getIngredients(meal).map((item) => `
-    <li class="flex items-start gap-2"><span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-500"></span>${escapeHtml(item)}</li>`).join('');
+  const ingredients = getIngredients(meal).map((item, i) => `
+    <li style="--i:${i}" class="ing flex items-start gap-2"><span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-500"></span>${escapeHtml(item)}</li>`).join('');
   const video = meal.strYoutube
     ? `<a href="${escapeHtml(meal.strYoutube)}" target="_blank" rel="noopener" class="btn-primary inline-block rounded-full px-6 py-2.5 text-sm font-semibold text-white">&#9654; Watch on YouTube</a>`
     : '';
