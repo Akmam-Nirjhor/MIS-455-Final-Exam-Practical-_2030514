@@ -80,7 +80,9 @@ async function runSearch(term, limit) {
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
-  runSearch(searchInput.value.trim(), parseInt(countInput.value, 10));
+  const input = validateInputs();
+  if (!input) return;
+  runSearch(input.term, input.limit);
 });
 
 // ---------- SHOW ALL ----------
@@ -115,4 +117,24 @@ function showMessage(icon, title, text) {
     <p class="mt-2 text-sm text-slate-500">${escapeHtml(text)}</p>`;
   resultsEl.replaceChildren(box);
 }
+
+// ---------- Validation ----------
+function fail(message, field) {
+  formError.textContent = message;
+  field.focus();
+  return null;
+}
+
+function validateInputs() {
+  const term = searchInput.value.trim();
+  const limit = Number(countInput.value);
+  if (!term) return fail('Please type a meal name to search for.', searchInput);
+  if (!Number.isInteger(limit) || limit < 1) {
+    return fail('Please enter how many results you want to see (1 or more).', countInput);
+  }
+  formError.textContent = '';
+  return { term, limit };
+}
+
+[searchInput, countInput].forEach((el) => el.addEventListener('input', () => { formError.textContent = ''; }));
 //@js
