@@ -437,3 +437,22 @@ tickCountdown();
 setInterval(tickCountdown, 1000);
 
 $('offer-close').addEventListener('click', () => $('offer-bar').classList.add('is-closed'));
+
+// ---------- Toast + copy coupon ----------
+function showToast(message) {
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = message;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.classList.add('toast-out'), 2600);
+  toast.addEventListener('animationend', (e) => { if (e.animationName === 'toastOut') toast.remove(); });
+}
+
+$('copy-coupon').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText('FOODIE20');
+    showToast('🎉 Coupon FOODIE20 copied!');
+  } catch {
+    showToast('Your coupon code is FOODIE20');
+  }
+});

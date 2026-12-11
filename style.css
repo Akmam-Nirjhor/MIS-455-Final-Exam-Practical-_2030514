@@ -214,3 +214,48 @@ body.has-cursor.cursor-hidden #cursor-dot, body.has-cursor.cursor-hidden #cursor
 }
 .offer-bar.is-closed { max-height: 0; opacity: 0; }
 @keyframes barFlow { to { background-position: 300% 0; } }
+
+/* ===== Promo banner ===== */
+.promo-banner {
+  background: linear-gradient(120deg, #f97316 0%, #e11d48 55%, #be185d 100%);
+  background-size: 160% 160%;
+  animation: promoShift 10s ease-in-out infinite;
+}
+@keyframes promoShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.promo-orb {
+  position: absolute; top: -6rem; right: -4rem; width: 22rem; height: 22rem; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .28), transparent 65%);
+  animation: float 12s ease-in-out infinite;
+}
+.promo-orb-2 { top: auto; right: auto; bottom: -8rem; left: -5rem; width: 20rem; height: 20rem; animation-delay: -6s; }
+.promo-emoji { font-size: 6rem; line-height: 1; display: inline-block; animation: promoBob 3.2s ease-in-out infinite; filter: drop-shadow(0 20px 20px rgba(0, 0, 0, .25)); }
+@keyframes promoBob { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-14px) rotate(6deg); } }
+
+.cd-box {
+  min-width: 4.5rem; padding: .75rem .5rem; border-radius: 1rem;
+  background: rgba(255, 255, 255, .18); backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25);
+}
+.cd-box span { display: block; font-family: 'Poppins', sans-serif; font-size: 1.9rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cd-box small { font-size: .65rem; text-transform: uppercase; letter-spacing: .1em; opacity: .8; }
+
+/* ===== Coupon ticket ===== */
+.coupon {
+  display: inline-flex; overflow: hidden; border-radius: .9rem;
+  border: 2px dashed rgba(255, 255, 255, .9); background: rgba(255, 255, 255, .12);
+  transition: transform .25s ease, background .25s ease;
+}
+.coupon:hover { transform: translateY(-2px) rotate(-1deg); background: rgba(255, 255, 255, .22); }
+.coupon-code { padding: .75rem 1.2rem; font-family: 'Poppins', sans-serif; font-weight: 800; letter-spacing: .2em; }
+.coupon-copy { padding: .75rem 1.1rem; background: #fff; color: #c2410c; font-size: .8rem; font-weight: 700; display: grid; place-items: center; }
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed; left: 50%; bottom: 2rem; z-index: 9000; transform: translateX(-50%);
+  padding: .8rem 1.5rem; border-radius: 9999px; background: #0f172a; color: #fff;
+  font-size: .9rem; font-weight: 500; box-shadow: 0 20px 40px -12px rgba(0, 0, 0, .5);
+  animation: toastIn .4s cubic-bezier(.2, .8, .2, 1) both;
+}
+.toast-out { animation: toastOut .4s ease forwards; }
+@keyframes toastIn  { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes toastOut { to { opacity: 0; transform: translate(-50%, 24px); } }
