@@ -57,8 +57,9 @@
   <!-- Main -->
   <main class="flex-1">
     <!-- Search form -->
-    <section id="search-section" class="scroll-mt-20">
-      <div class="mx-auto max-w-4xl px-4 pb-10 pt-16 text-center">
+    <section id="search-section" class="relative scroll-mt-20 overflow-hidden">
+      <canvas id="hero-canvas" class="absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
+      <div class="relative z-10 mx-auto max-w-4xl px-4 pb-10 pt-16 text-center">
         <span class="anim-up inline-block rounded-full bg-brand-100 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-brand-700">Powered by TheMealDB</span>
         <h1 class="anim-up d-1 mt-5 font-display text-4xl font-extrabold leading-tight sm:text-6xl">
           Find your next <span class="text-gradient">favourite meal</span>

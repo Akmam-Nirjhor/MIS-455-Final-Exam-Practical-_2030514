@@ -288,3 +288,62 @@ document.addEventListener('click', (e) => {
     requestAnimationFrame(follow);
   })();
 })();
+
+// ---------- Animated hero background (floating food, reacts to the mouse) ----------
+(function heroCanvas() {
+  const canvas = $('hero-canvas');
+  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = canvas.getContext('2d');
+  const emojis = ['🍕', '🍔', '🥗', '🍜', '🍣', '🥘', '🍰', '🌮', '🍤', '🥑', '🍋', '🍅'];
+  const mouse = { x: -999, y: -999 };
+  const parts = [];
+  let w = 0, h = 0;
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function make(initial) {
+    return {
+      e: emojis[(Math.random() * emojis.length) | 0],
+      x: Math.random() * w, y: initial ? Math.random() * h : h + 40,
+      s: 20 + Math.random() * 30, vy: 0.25 + Math.random() * 0.6, vx: (Math.random() - 0.5) * 0.3,
+      r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.02,
+      a: 0.25 + Math.random() * 0.35, ph: Math.random() * 6.28
+    };
+  }
+  resize();
+  for (let i = 0; i < 22; i++) parts.push(make(true));
+
+  const hero = $('search-section');
+  hero.addEventListener('mousemove', (e) => {
+    const b = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top;
+  });
+  hero.addEventListener('mouseleave', () => { mouse.x = mouse.y = -999; });
+  addEventListener('resize', resize);
+
+  function tick(t) {
+    ctx.clearRect(0, 0, w, h);
+    parts.forEach((p, i) => {
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
+      if (d > 0 && d < 130) { p.x += (dx / d) * (130 - d) * 0.06; p.y += (dy / d) * (130 - d) * 0.06; }  // dodge the cursor
+      p.y -= p.vy;
+      p.x += p.vx + Math.sin(t / 1000 + p.ph) * 0.3;
+      p.r += p.vr;
+      if (p.y < -50) { parts[i] = make(false); return; }
+      ctx.save();
+      ctx.globalAlpha = p.a;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.r);
+      ctx.font = `${p.s}px serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(p.e, 0, 0);
+      ctx.restore();
+    });
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
