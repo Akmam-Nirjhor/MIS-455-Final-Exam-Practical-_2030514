@@ -52,7 +52,11 @@ function createMealCard(meal) {
 
 function appendMeals(list) {
   const frag = document.createDocumentFragment();
-  list.forEach((meal) => frag.appendChild(createMealCard(meal)));
+  list.forEach((meal, i) => {
+    const card = createMealCard(meal);
+    card.style.animationDelay = `${Math.min(i, 12) * 70}ms`;   // staggered entrance
+    frag.appendChild(card);
+  });
   resultsEl.appendChild(frag);
 }
 
