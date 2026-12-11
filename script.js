@@ -37,7 +37,8 @@ function createMealCard(meal) {
   card.className = 'meal-card anim-up group flex flex-col overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-slate-100 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl';
   card.innerHTML = `
     <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
-      <img src="${escapeHtml(meal.strMealThumb)}" alt="${escapeHtml(meal.strMeal)}" title="${escapeHtml(meal.strMeal)}"
+      <img src="${escapeHtml(meal.strMealThumb)}/preview" alt="${escapeHtml(meal.strMeal)}" title="${escapeHtml(meal.strMeal)}" loading="lazy"
+           onerror="this.onerror=null;this.src='${escapeHtml(meal.strMealThumb)}'"
            class="h-full w-full object-cover transition duration-500 group-hover:scale-110">
       <span class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-700 shadow">Meal ID: ${escapeHtml(meal.idMeal)}</span>
     </div>
