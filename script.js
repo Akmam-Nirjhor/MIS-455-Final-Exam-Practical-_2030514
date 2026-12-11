@@ -64,12 +64,17 @@ async function runSearch(term, limit) {
   try {
     allMeals = await fetchMeals(term);
     resultsEl.innerHTML = '';
+    if (allMeals.length === 0) {
+      showMessage('🍽️', 'No meals found', `We couldn\u2019t find anything for \u201c${term}\u201d. Try another word.`);
+      return;
+    }
     shownCount = Math.min(limit, allMeals.length);
     appendMeals(allMeals.slice(0, shownCount));   // only as many as the user asked for
     showAllBtn.hidden = shownCount >= allMeals.length;
   } catch (err) {
     console.error(err);
     resultsEl.innerHTML = '';
+    showMessage('⚠️', 'Something went wrong', 'Could not reach TheMealDB. Check your connection and try again.');
   }
 }
 
@@ -98,5 +103,16 @@ function showSkeleton(count) {
         <div class="skeleton h-3 w-5/6 rounded"></div>
       </div>
     </div>`).join('');
+}
+
+// ---------- Empty / error states ----------
+function showMessage(icon, title, text) {
+  const box = document.createElement('div');
+  box.className = 'anim-up col-span-full mx-auto max-w-md rounded-3xl bg-white p-10 text-center shadow-lg ring-1 ring-slate-100';
+  box.innerHTML = `
+    <div class="text-5xl">${icon}</div>
+    <h3 class="mt-4 font-display text-xl font-bold">${escapeHtml(title)}</h3>
+    <p class="mt-2 text-sm text-slate-500">${escapeHtml(text)}</p>`;
+  resultsEl.replaceChildren(box);
 }
 //@js
