@@ -59,13 +59,17 @@ async function runSearch(term, limit) {
   lastTerm = term;
   resultsEl.innerHTML = '';          // erase previous results
   showAllBtn.hidden = true;
+  showSkeleton(Math.min(limit, 6));
+  resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });   // new results start at the top
   try {
     allMeals = await fetchMeals(term);
+    resultsEl.innerHTML = '';
     shownCount = Math.min(limit, allMeals.length);
     appendMeals(allMeals.slice(0, shownCount));   // only as many as the user asked for
     showAllBtn.hidden = shownCount >= allMeals.length;
   } catch (err) {
     console.error(err);
+    resultsEl.innerHTML = '';
   }
 }
 
@@ -81,4 +85,18 @@ function showAll() {
   showAllBtn.hidden = true;
 }
 showAllBtn.addEventListener('click', showAll);
+
+// ---------- Loading skeleton ----------
+function showSkeleton(count) {
+  resultsEl.innerHTML = Array.from({ length: count }, () => `
+    <div class="overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-slate-100">
+      <div class="skeleton aspect-[4/3]"></div>
+      <div class="space-y-3 p-5">
+        <div class="skeleton h-5 w-3/4 rounded"></div>
+        <div class="skeleton h-3 w-1/3 rounded"></div>
+        <div class="skeleton h-3 w-full rounded"></div>
+        <div class="skeleton h-3 w-5/6 rounded"></div>
+      </div>
+    </div>`).join('');
+}
 //@js
