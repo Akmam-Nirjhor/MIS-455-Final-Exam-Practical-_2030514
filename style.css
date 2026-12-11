@@ -56,3 +56,25 @@ body { font-family: 'Inter', system-ui, sans-serif; }
 }
 .nav-link:hover { color: #ea580c; }
 .nav-link:hover::after { width: 100%; }
+
+/* ===== Floating background blobs ===== */
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: .45;
+  animation: float 16s ease-in-out infinite;
+}
+.blob-1 { top: -8rem;  left: -6rem;  width: 26rem; height: 26rem; background: #fdba74; }
+.blob-2 { top: 30%;    right: -8rem; width: 28rem; height: 28rem; background: #fda4af; animation-delay: -5s; }
+.blob-3 { bottom: -9rem; left: 25%;  width: 24rem; height: 24rem; background: #fde68a; animation-delay: -10s; }
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(40px, -30px) scale(1.08); }
+  66%      { transform: translate(-30px, 40px) scale(.94); }
+}
+
+/* ===== Respect reduced-motion preference ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
