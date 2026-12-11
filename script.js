@@ -105,7 +105,7 @@ showAllBtn.addEventListener('click', showAll);
 
 // ---------- Loading skeleton ----------
 function showSkeleton(count) {
-  resultsEl.innerHTML = Array.from({ length: count }, () => `
+  resultsEl.innerHTML = LOADER + Array.from({ length: count }, () => `
     <div class="overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-slate-100">
       <div class="skeleton aspect-[4/3]"></div>
       <div class="space-y-3 p-5">
@@ -120,9 +120,9 @@ function showSkeleton(count) {
 // ---------- Empty / error states ----------
 function showMessage(icon, title, text) {
   const box = document.createElement('div');
-  box.className = 'anim-up col-span-full mx-auto max-w-md rounded-3xl bg-white p-10 text-center shadow-lg ring-1 ring-slate-100';
+  box.className = (icon === '⚠️' ? 'shake ' : '') + 'anim-up col-span-full mx-auto max-w-md rounded-3xl bg-white p-10 text-center shadow-lg ring-1 ring-slate-100';
   box.innerHTML = `
-    <div class="text-5xl">${icon}</div>
+    <div class="text-6xl state-icon ${icon === '⚠️' ? 'state-error' : 'state-empty'}">${icon}</div>
     <h3 class="mt-4 font-display text-xl font-bold">${escapeHtml(title)}</h3>
     <p class="mt-2 text-sm text-slate-500">${escapeHtml(text)}</p>`;
   resultsEl.replaceChildren(box);
@@ -347,3 +347,13 @@ document.addEventListener('click', (e) => {
   }
   requestAnimationFrame(tick);
 })();
+
+// ---------- Loading state banner ----------
+const LOADER = `
+  <div class="col-span-full flex flex-col items-center gap-3 py-2 text-slate-600">
+    <div class="flex gap-3 text-4xl" aria-hidden="true">
+      <span class="hop" style="--d:0s">🍳</span><span class="hop" style="--d:.15s">🥕</span>
+      <span class="hop" style="--d:.3s">🧂</span><span class="hop" style="--d:.45s">🍅</span>
+    </div>
+    <p class="font-display font-semibold">Cooking up your results<span class="dots"></span></p>
+  </div>`;

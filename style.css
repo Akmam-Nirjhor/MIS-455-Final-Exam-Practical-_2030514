@@ -144,3 +144,21 @@ body.has-cursor.cursor-hidden #cursor-dot, body.has-cursor.cursor-hidden #cursor
 }
 @keyframes trailFade { to { opacity: 0; transform: scale(0); } }
 .cursor-spark { position: fixed; z-index: 9998; pointer-events: none; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #f97316; }
+
+/* ===== State animations ===== */
+@keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px) rotate(8deg); } }
+.hop { display: inline-block; animation: hop .8s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.dots::after { content: ''; animation: dots 1.4s steps(4, end) infinite; }
+@keyframes dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75%, 100% { content: '...'; } }
+
+@keyframes wobble { 0%, 100% { transform: rotate(-8deg) translateY(0); } 50% { transform: rotate(8deg) translateY(-8px); } }
+.state-empty { display: inline-block; animation: wobble 2.4s ease-in-out infinite; }
+@keyframes alertPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+.state-error { display: inline-block; animation: alertPulse 1s ease-in-out infinite; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); } 40% { transform: translateX(9px); }
+  60% { transform: translateX(-6px); }  80% { transform: translateX(4px); }
+}
+.shake { animation: shake .5s ease; }
