@@ -201,4 +201,8 @@ resultsEl.addEventListener('click', (e) => {
   if (meal) openModal(meal);
 });
 $('modal-close').addEventListener('click', closeModal);
+$('modal-backdrop').addEventListener('click', closeModal);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modal.classList.contains('flex')) closeModal();
+});
 //@js
