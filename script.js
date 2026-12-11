@@ -209,4 +209,14 @@ $('modal-backdrop').addEventListener('click', closeModal);
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && modal.classList.contains('flex')) closeModal();
 });
+
+// ---------- Back to top ----------
+const toTop = $('to-top');
+window.addEventListener('scroll', () => {
+  const visible = window.scrollY > 500;
+  toTop.classList.toggle('opacity-0', !visible);
+  toTop.classList.toggle('translate-y-4', !visible);
+  toTop.classList.toggle('pointer-events-none', !visible);
+}, { passive: true });
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 //@js
