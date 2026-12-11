@@ -150,10 +150,68 @@
   </main>
 
   <!-- Footer -->
-  <footer id="site-footer" class="border-t border-orange-100 bg-white/80 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-slate-500 sm:flex-row">
-      <p class="flex items-center gap-2"><span class="text-lg">🍳</span> &copy; 2026 Meal Finder &middot; MIS 455 Final Exam (Practical) &middot; 2030514</p>
-      <p>Recipe data from <a href="https://www.themealdb.com" target="_blank" rel="noopener" class="font-semibold text-brand-600 hover:underline">TheMealDB</a></p>
+  <footer id="site-footer" class="mt-auto border-t border-orange-100 bg-white/80 backdrop-blur">
+    <!-- Offer perks strip -->
+    <div class="perks">
+      <div class="mx-auto grid max-w-6xl gap-4 px-4 py-6 text-white sm:grid-cols-3">
+        <div class="perk"><span>🚚</span><div><strong>Free delivery</strong><small>On every Chef&rsquo;s Box over $30</small></div></div>
+        <div class="perk"><span>🏷️</span><div><strong>20% off first box</strong><small>Use code FOODIE20</small></div></div>
+        <div class="perk"><span>🥬</span><div><strong>100% fresh</strong><small>Or your money back</small></div></div>
+      </div>
+    </div>
+
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <a href="#top" class="flex items-center gap-2">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-rose-500 text-xl shadow-lg shadow-orange-200">🍳</span>
+          <span class="font-display text-xl font-bold">Meal<span class="text-brand-500">Finder</span></span>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed text-slate-500">Search thousands of recipes from around the world and cook something new today.</p>
+        <div class="mt-5 flex gap-3">
+          <a href="#" class="social" aria-label="Facebook">f</a>
+          <a href="#" class="social" aria-label="Instagram">in</a>
+          <a href="#" class="social" aria-label="YouTube">&#9654;</a>
+          <a href="#" class="social" aria-label="X">&#120143;</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-display font-bold">Explore</h4>
+        <ul class="mt-4 space-y-2 text-sm text-slate-500">
+          <li><a href="#search-section" class="foot-link">Search meals</a></li>
+          <li><a href="#promo" class="foot-link">Today&rsquo;s offer</a></li>
+          <li><a href="#results-section" class="foot-link">Results</a></li>
+          <li><a href="https://www.themealdb.com" target="_blank" rel="noopener" class="foot-link">TheMealDB</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-display font-bold">Popular searches</h4>
+        <div class="mt-4 flex flex-wrap gap-2 text-sm">
+          <button type="button" class="chip" data-term="chicken">Chicken</button>
+          <button type="button" class="chip" data-term="pasta">Pasta</button>
+          <button type="button" class="chip" data-term="curry">Curry</button>
+          <button type="button" class="chip" data-term="salad">Salad</button>
+          <button type="button" class="chip" data-term="pie">Pie</button>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-display font-bold">Get exclusive offers</h4>
+        <p class="mt-4 text-sm text-slate-500">Join our newsletter for weekly recipes and discount codes.</p>
+        <form id="newsletter" class="mt-4 flex overflow-hidden rounded-xl bg-white shadow ring-1 ring-orange-200 focus-within:ring-2 focus-within:ring-brand-400" novalidate>
+          <input type="email" id="newsletter-email" placeholder="you@example.com" class="min-w-0 flex-1 bg-transparent px-4 py-3 text-sm outline-none" aria-label="Email address">
+          <button type="submit" class="btn-primary px-5 text-sm font-semibold text-white">Join</button>
+        </form>
+        <p id="newsletter-msg" class="mt-2 h-4 text-xs text-rose-600"></p>
+      </div>
+    </div>
+
+    <div class="border-t border-orange-100">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-sm text-slate-500 sm:flex-row">
+        <p>&copy; 2026 Meal Finder &middot; MIS 455 Final Exam (Practical) &middot; 2030514</p>
+        <p>Recipe data from <a href="https://www.themealdb.com" target="_blank" rel="noopener" class="font-semibold text-brand-600 hover:underline">TheMealDB</a></p>
+      </div>
     </div>
   </footer>
 
