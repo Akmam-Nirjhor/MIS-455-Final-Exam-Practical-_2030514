@@ -11,6 +11,7 @@ const resultsEl = $('results');
 const resultsSection = $('results-section');
 const showAllBtn = $('show-all');
 const formError = $('form-error');
+const summaryEl = $('summary');
 
 let allMeals = [];   // every meal returned by the API for the last search
 let shownCount = 0;  // how many of them are currently visible
@@ -59,6 +60,7 @@ async function runSearch(term, limit) {
   lastTerm = term;
   resultsEl.innerHTML = '';          // erase previous results
   showAllBtn.hidden = true;
+  hideSummary();
   showSkeleton(Math.min(limit, 6));
   resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });   // new results start at the top
   try {
@@ -71,6 +73,7 @@ async function runSearch(term, limit) {
     shownCount = Math.min(limit, allMeals.length);
     appendMeals(allMeals.slice(0, shownCount));   // only as many as the user asked for
     showAllBtn.hidden = shownCount >= allMeals.length;
+    updateSummary();
   } catch (err) {
     console.error(err);
     resultsEl.innerHTML = '';
@@ -90,6 +93,7 @@ function showAll() {
   appendMeals(allMeals.slice(shownCount));   // render the rest of the API results
   shownCount = allMeals.length;
   showAllBtn.hidden = true;
+  updateSummary();
 }
 showAllBtn.addEventListener('click', showAll);
 
@@ -137,4 +141,14 @@ function validateInputs() {
 }
 
 [searchInput, countInput].forEach((el) => el.addEventListener('input', () => { formError.textContent = ''; }));
+
+// ---------- Result summary ----------
+function updateSummary() {
+  summaryEl.innerHTML = `Showing <strong class="text-brand-600">${shownCount}</strong> of <strong class="text-brand-600">${allMeals.length}</strong> meals for &ldquo;${escapeHtml(lastTerm)}&rdquo;`;
+  summaryEl.hidden = false;
+}
+
+function hideSummary() {
+  summaryEl.hidden = true;
+}
 //@js
