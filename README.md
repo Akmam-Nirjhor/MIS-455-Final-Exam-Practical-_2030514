@@ -17,6 +17,7 @@ API used: `https://www.themealdb.com/api/json/v1/1/search.php?s=typedtext`
 - Header and footer, loading skeletons, empty / error states, input validation
 - Custom animated cursor (ring, trail, click sparks), animated floating-food hero background,
   3D tilt cards, loading / empty / error state animations, scroll progress bar and button ripples
+- Offer bar with live countdown, promo banner with copyable coupon code, and a footer with offer perks and a newsletter form (demo content, nothing is sent anywhere)
 - Built with **Tailwind CSS** (CDN) plus a little custom CSS for animations
 
 ## Run
