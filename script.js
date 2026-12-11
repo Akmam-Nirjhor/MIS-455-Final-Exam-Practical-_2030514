@@ -131,6 +131,9 @@ function showMessage(icon, title, text) {
 // ---------- Validation ----------
 function fail(message, field) {
   formError.textContent = message;
+  form.classList.remove('shake');
+  void form.offsetWidth;   // restart the animation
+  form.classList.add('shake');
   field.focus();
   return null;
 }
@@ -152,6 +155,7 @@ function validateInputs() {
 function updateSummary() {
   summaryEl.innerHTML = `Showing <strong class="text-brand-600">${shownCount}</strong> of <strong class="text-brand-600">${allMeals.length}</strong> meals for &ldquo;${escapeHtml(lastTerm)}&rdquo;`;
   summaryEl.hidden = false;
+  animateCounts(summaryEl);
 }
 
 function hideSummary() {
@@ -357,3 +361,16 @@ const LOADER = `
     </div>
     <p class="font-display font-semibold">Cooking up your results<span class="dots"></span></p>
   </div>`;
+
+// ---------- Count-up animation for numbers ----------
+function animateCounts(root) {
+  root.querySelectorAll('strong').forEach((el) => {
+    const target = Number(el.textContent);
+    const start = performance.now();
+    (function step(now) {
+      const k = Math.min((now - start) / 700, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    })(start);
+  });
+}
