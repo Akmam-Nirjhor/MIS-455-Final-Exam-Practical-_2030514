@@ -398,3 +398,23 @@ resultsEl.addEventListener('mouseout', (e) => {
   if (!card || card.contains(e.relatedTarget)) return;
   ['--rx', '--ry', '--ty'].forEach((v) => card.style.removeProperty(v));
 });
+
+// ---------- Scroll progress bar ----------
+const progressBar = $('progress');
+addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progressBar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
+}, { passive: true });
+
+// ---------- Button ripple ----------
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.btn-primary');
+  if (!btn) return;
+  const b = btn.getBoundingClientRect();
+  const size = Math.max(b.width, b.height);
+  const r = document.createElement('span');
+  r.className = 'ripple';
+  r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - b.left - size / 2}px;top:${e.clientY - b.top - size / 2}px`;
+  btn.appendChild(r);
+  r.addEventListener('animationend', () => r.remove());
+});
