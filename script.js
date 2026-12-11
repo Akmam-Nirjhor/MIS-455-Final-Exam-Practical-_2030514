@@ -418,3 +418,22 @@ document.addEventListener('click', (e) => {
   btn.appendChild(r);
   r.addEventListener('animationend', () => r.remove());
 });
+
+// ---------- Offer countdown (ends at midnight, then restarts) ----------
+function pad(n) { return String(n).padStart(2, '0'); }
+function getTimeLeft() {
+  const now = new Date();
+  const end = new Date(now);
+  end.setHours(24, 0, 0, 0);
+  const s = Math.floor((end - now) / 1000);
+  return { h: pad(Math.floor(s / 3600)), m: pad(Math.floor((s % 3600) / 60)), s: pad(s % 60) };
+}
+function tickCountdown() {
+  const t = getTimeLeft();
+  document.querySelectorAll('[data-countdown]').forEach((el) => { el.textContent = `${t.h}:${t.m}:${t.s}`; });
+  document.querySelectorAll('[data-cd]').forEach((el) => { el.textContent = t[el.dataset.cd]; });
+}
+tickCountdown();
+setInterval(tickCountdown, 1000);
+
+$('offer-close').addEventListener('click', () => $('offer-bar').classList.add('is-closed'));
