@@ -456,3 +456,20 @@ $('copy-coupon').addEventListener('click', async () => {
     showToast('Your coupon code is FOODIE20');
   }
 });
+
+// ---------- Newsletter form ----------
+$('newsletter').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = $('newsletter-email');
+  const msg = $('newsletter-msg');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+    msg.textContent = 'Please enter a valid email address.';
+    $('newsletter').classList.remove('shake');
+    void $('newsletter').offsetWidth;
+    $('newsletter').classList.add('shake');
+    return;
+  }
+  msg.textContent = '';
+  email.value = '';
+  showToast('🎁 Thanks for joining! Use code FOODIE20 for 20% off.');
+});
