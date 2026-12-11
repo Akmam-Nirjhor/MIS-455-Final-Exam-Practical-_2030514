@@ -15,4 +15,12 @@ const formError = $('form-error');
 let allMeals = [];   // every meal returned by the API for the last search
 let shownCount = 0;  // how many of them are currently visible
 let lastTerm = '';
+
+// ---------- API ----------
+async function fetchMeals(term) {
+  const res = await fetch(API_URL + encodeURIComponent(term));
+  if (!res.ok) throw new Error('Request failed with status ' + res.status);
+  const data = await res.json();
+  return data.meals || [];   // the API returns null when nothing matches
+}
 //@js
