@@ -116,3 +116,21 @@ body { font-family: 'Inter', system-ui, sans-serif; }
   transition: all .25s ease;
 }
 .chip:hover { background: #f97316; color: #fff; transform: translateY(-2px); box-shadow: 0 8px 16px -6px rgba(249, 115, 22, .6); }
+
+/* ===== Custom animated cursor (fine pointers only) ===== */
+#cursor-dot, #cursor-ring { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; opacity: 0; transition: opacity .3s; }
+body.has-cursor #cursor-dot, body.has-cursor #cursor-ring { opacity: 1; }
+body.has-cursor.cursor-hidden #cursor-dot, body.has-cursor.cursor-hidden #cursor-ring { opacity: 0; }
+#cursor-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #f97316; }
+#cursor-ring span {
+  display: block; width: 40px; height: 40px; margin: -20px 0 0 -20px;
+  border: 2px solid rgba(249, 115, 22, .7); border-radius: 50%;
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1), background .3s, border-color .3s;
+}
+#cursor-ring.is-hover span { transform: scale(1.7); background: rgba(249, 115, 22, .14); border-color: #e11d48; }
+#cursor-ring.is-text span  { transform: scale(.35); }
+#cursor-ring.is-down span  { transform: scale(.7); background: rgba(225, 29, 72, .25); }
+@media (pointer: fine) {
+  body.has-cursor, body.has-cursor * { cursor: none !important; }
+  body.has-cursor input { cursor: text !important; }
+}

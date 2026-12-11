@@ -229,3 +229,31 @@ document.addEventListener('click', (e) => {
   if (!countInput.value) countInput.value = 6;
   form.requestSubmit();
 });
+
+// ---------- Custom cursor ----------
+(function customCursor() {
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+  document.body.classList.add('has-cursor');
+  const dot = $('cursor-dot');
+  const ring = $('cursor-ring');
+  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+
+  addEventListener('mousemove', (e) => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate(${mx}px, ${my}px)`;
+    const t = e.target;
+    ring.classList.toggle('is-text', !!t.closest('input'));
+    ring.classList.toggle('is-hover', !t.closest('input') && !!t.closest('a, button, label, .meal-card, .chip'));
+  });
+  addEventListener('mousedown', () => ring.classList.add('is-down'));
+  addEventListener('mouseup', () => ring.classList.remove('is-down'));
+  document.addEventListener('mouseleave', () => document.body.classList.add('cursor-hidden'));
+  document.addEventListener('mouseenter', () => document.body.classList.remove('cursor-hidden'));
+
+  (function follow() {
+    rx += (mx - rx) * 0.16;
+    ry += (my - ry) * 0.16;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(follow);
+  })();
+})();
