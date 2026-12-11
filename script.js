@@ -245,6 +245,37 @@ document.addEventListener('click', (e) => {
     ring.classList.toggle('is-text', !!t.closest('input'));
     ring.classList.toggle('is-hover', !t.closest('input') && !!t.closest('a, button, label, .meal-card, .chip'));
   });
+  // glowing trail behind the cursor
+  let lastTrail = 0;
+  addEventListener('mousemove', (e) => {
+    const now = performance.now();
+    if (now - lastTrail < 45) return;
+    lastTrail = now;
+    const p = document.createElement('span');
+    p.className = 'cursor-trail';
+    p.style.left = e.clientX + 'px';
+    p.style.top = e.clientY + 'px';
+    p.addEventListener('animationend', () => p.remove());
+    document.body.appendChild(p);
+  });
+  // spark burst on click
+  addEventListener('click', (e) => {
+    for (let i = 0; i < 10; i++) {
+      const s = document.createElement('span');
+      s.className = 'cursor-spark';
+      s.style.left = e.clientX + 'px';
+      s.style.top = e.clientY + 'px';
+      s.style.background = i % 2 ? '#f97316' : '#e11d48';
+      document.body.appendChild(s);
+      const angle = (Math.PI * 2 * i) / 10;
+      const dist = 28 + Math.random() * 22;
+      s.animate(
+        [{ transform: 'translate(0,0) scale(1)', opacity: 1 },
+         { transform: `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px) scale(0)`, opacity: 0 }],
+        { duration: 550, easing: 'ease-out' }
+      ).onfinish = () => s.remove();
+    }
+  });
   addEventListener('mousedown', () => ring.classList.add('is-down'));
   addEventListener('mouseup', () => ring.classList.remove('is-down'));
   document.addEventListener('mouseleave', () => document.body.classList.add('cursor-hidden'));

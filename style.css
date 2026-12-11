@@ -134,3 +134,13 @@ body.has-cursor.cursor-hidden #cursor-dot, body.has-cursor.cursor-hidden #cursor
   body.has-cursor, body.has-cursor * { cursor: none !important; }
   body.has-cursor input { cursor: text !important; }
 }
+
+/* ===== Cursor trail and click burst ===== */
+.cursor-trail {
+  position: fixed; z-index: 9998; pointer-events: none;
+  width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+  background: radial-gradient(circle, #fb923c, #f43f5e);
+  animation: trailFade .7s ease-out forwards;
+}
+@keyframes trailFade { to { opacity: 0; transform: scale(0); } }
+.cursor-spark { position: fixed; z-index: 9998; pointer-events: none; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #f97316; }
