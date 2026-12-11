@@ -219,4 +219,13 @@ window.addEventListener('scroll', () => {
   toTop.classList.toggle('pointer-events-none', !visible);
 }, { passive: true });
 toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// ---------- Quick search chips ----------
+document.addEventListener('click', (e) => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  searchInput.value = chip.dataset.term;
+  if (!countInput.value) countInput.value = 6;
+  form.requestSubmit();
+});
 //@js

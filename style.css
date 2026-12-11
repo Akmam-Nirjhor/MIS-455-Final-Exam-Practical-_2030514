@@ -104,3 +104,15 @@ body { font-family: 'Inter', system-ui, sans-serif; }
   to   { opacity: 1; transform: none; }
 }
 .modal-panel { animation: popIn .35s cubic-bezier(.2, .8, .2, 1) both; }
+
+/* ===== Suggestion chips ===== */
+.chip {
+  padding: .35rem 1rem;
+  border-radius: 9999px;
+  background: #fff;
+  color: #c2410c;
+  font-weight: 500;
+  box-shadow: 0 0 0 1px #fed7aa;
+  transition: all .25s ease;
+}
+.chip:hover { background: #f97316; color: #fff; transform: translateY(-2px); box-shadow: 0 8px 16px -6px rgba(249, 115, 22, .6); }
