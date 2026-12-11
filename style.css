@@ -1,1 +1,58 @@
-/* Styles will be added later */
+/* ===== Base ===== */
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', system-ui, sans-serif; }
+[hidden] { display: none !important; }
+
+/* ===== Animated gradient text ===== */
+.text-gradient {
+  background: linear-gradient(90deg, #f97316, #e11d48, #f59e0b, #f97316);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 6s linear infinite;
+}
+@keyframes gradientShift { to { background-position: 200% center; } }
+
+/* ===== Entrance animations ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+.anim-up { animation: fadeUp .7s cubic-bezier(.2, .7, .2, 1) both; }
+.d-1 { animation-delay: .10s; }
+.d-2 { animation-delay: .20s; }
+.d-3 { animation-delay: .30s; }
+.d-4 { animation-delay: .40s; }
+
+/* ===== Primary button with shine ===== */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f97316, #e11d48);
+  box-shadow: 0 10px 25px -8px rgba(249, 115, 22, .6);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -75%;
+  width: 50%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: skewX(-20deg);
+}
+.btn-primary:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 16px 30px -8px rgba(225, 29, 72, .55); }
+.btn-primary:hover::after { left: 130%; transition: left .7s ease; }
+.btn-primary:active { transform: scale(.97); }
+
+/* ===== Header nav links ===== */
+.nav-link { position: relative; transition: color .2s; }
+.nav-link::after {
+  content: '';
+  position: absolute; left: 0; bottom: -4px;
+  width: 0; height: 2px;
+  background: #f97316;
+  transition: width .3s ease;
+}
+.nav-link:hover { color: #ea580c; }
+.nav-link:hover::after { width: 100%; }
