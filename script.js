@@ -229,4 +229,3 @@ document.addEventListener('click', (e) => {
   if (!countInput.value) countInput.value = 6;
   form.requestSubmit();
 });
-//@js
