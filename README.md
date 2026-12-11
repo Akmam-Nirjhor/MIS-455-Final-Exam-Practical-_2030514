@@ -15,6 +15,8 @@ API used: `https://www.themealdb.com/api/json/v1/1/search.php?s=typedtext`
 - Each meal shows its id, name, image, category / area and cooking instructions
 - "View full recipe" modal with ingredients, full instructions and a YouTube link
 - Header and footer, loading skeletons, empty / error states, input validation
+- Custom animated cursor (ring, trail, click sparks), animated floating-food hero background,
+  3D tilt cards, loading / empty / error state animations, scroll progress bar and button ripples
 - Built with **Tailwind CSS** (CDN) plus a little custom CSS for animations
 
 ## Run
